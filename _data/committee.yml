@@ -57,6 +57,7 @@ members:
     name: Per Ola Kristensson
     affiliation: University of Cambridge
     roles: [general-chair, local-chair]
+    photo: per-ola-kristensson.jpg
 
   - id: john-dudley
     name: John Dudley
@@ -86,11 +87,13 @@ members:
     name: Sven Mayer
     affiliation: TU Dortmund
     roles: [proceedings-chair]
+    photo: sven-mayer.jpg
 
   - id: florian-fischer
     name: Florian Fischer
     affiliation: University of Cambridge
     roles: [proceedings-chair]
+    photo: florian-fischer.jpg
 
   - id: andrew-ramsay
     name: Andrew Ramsay
@@ -107,6 +110,7 @@ members:
     name: Patrick Ebel
     affiliation: Hasso Plattner Institute
     roles: [workshop-chair]
+    photo: patrick-ebel.jpg
 
   - id: anna-maria-feit
     name: Anna Maria Feit
@@ -135,6 +139,7 @@ members:
     name: Andrew Howes
     affiliation: University of Exeter
     roles: [programme-committee]
+    photo: andrew-howes.jpg
 
   - id: thomas-langerak
     name: Thomas Langerak
