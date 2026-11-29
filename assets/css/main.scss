@@ -87,15 +87,37 @@
   }
 }
 
-// Timetable: no time column; each block shows its own start time instead
-// (see _includes/show_talk.html)
-.program-table .program-time {
-  display: none;
+// Timetable: every half-hour row has the same height, so a block's height
+// matches its length. Hours (day_start to day_end in timetable/index.md) are
+// labelled on the left, level with the line where the hour starts.
+.program-table tbody tr {
+  height: 2.25rem !important;
 }
 
-.program-table-container {
-  scroll-padding-left: 0;
+.program-table tbody th.program-time {
+  padding-top: 0;
+  line-height: 1;
+  vertical-align: top;
+  transform: translateY(-0.5em);
+  font-weight: normal;
+  color: var(--bs-secondary-color);
+  border-bottom: 0;
 }
+
+// No lines across empty time slots, and no "#" above the hours
+.program-table td.program-talk:not([rowspan]) {
+  border-bottom: 0;
+}
+
+.program-table thead th.program-time {
+  color: transparent;
+}
+
+// The last row only holds the final hour's label (e.g. 17:00)
+.program-table tbody tr:last-child {
+  height: 1rem !important;
+}
+
 
 // Logos (originals in logos/, served as they are)
 // Small logo to the left of the site title in the navigation bar

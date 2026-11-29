@@ -1,0 +1,59 @@
+{%- assign day_time_found = false -%}
+{%- for r in d.rooms -%}
+  {%- comment -%} Rooms without talks have no times (would count as 00:00) {%- endcomment -%}
+  {%- assign room_talks = r.talks | size -%}
+  {%- if room_talks == 0 -%}
+    {%- continue -%}
+  {%- endif -%}
+
+  {%- assign t = r.talks | first -%}
+  {%- include get_talk_time.html -%}
+
+  {%- if day_time_found == false or talk_start_day < day_start_day or talk_start_day == day_start_day and talk_start_hour < day_start_hour or talk_start_hour == day_start_hour and talk_start_min < day_start_min-%}
+    {%- assign day_start_talk = t -%}
+    {%- assign day_start_day = talk_start_day -%}
+    {%- assign day_start_hour = talk_start_hour -%}
+    {%- assign day_start_min = talk_start_min -%}
+  {%- endif -%}
+
+  {%- assign t = r.talks | last -%}
+  {%- include get_talk_time.html -%}
+
+  {%- if day_time_found == false or talk_end_day > day_end_day or talk_end_day == day_end_day and talk_end_hour > day_end_hour or talk_end_hour == day_end_hour and talk_end_min > day_end_min-%}
+    {%- assign day_end_talk = t -%}
+    {%- assign day_end_day = talk_end_day -%}
+    {%- assign day_end_hour = talk_end_hour -%}
+    {%- assign day_end_min = talk_end_min -%}
+  {%- endif -%}
+
+  {%- assign day_time_found = true -%}
+{%- endfor -%}
+
+{%- comment -%}
+  Not in the theme (5.4.x), everything above is copied from it unchanged:
+  `day_start` / `day_end` in the page's front matter (e.g. "09:00" / "17:00")
+  stretch the timetable's time axis to cover at least these hours, even when
+  no block starts or ends there. One extra row is added after `day_end` so
+  that its time is shown as the last label on the axis.
+{%- endcomment -%}
+{%- if page.day_start and day_start_day == 0 -%}
+  {%- assign page_start_hour = page.day_start | split: ':' | first | plus: 0 -%}
+  {%- assign page_start_min = page.day_start | split: ':' | last | plus: 0 -%}
+  {%- assign page_start = page_start_hour | times: 60 | plus: page_start_min -%}
+  {%- assign current_start = day_start_hour | times: 60 | plus: day_start_min -%}
+  {%- if page_start < current_start -%}
+    {%- assign day_start_hour = page_start_hour -%}
+    {%- assign day_start_min = page_start_min -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if page.day_end and day_end_day == 0 -%}
+  {%- assign page_step = page.time_steps | default: 15 -%}
+  {%- assign page_end_hour = page.day_end | split: ':' | first | plus: 0 -%}
+  {%- assign page_end_min = page.day_end | split: ':' | last | plus: 0 -%}
+  {%- assign page_end = page_end_hour | times: 60 | plus: page_end_min | plus: page_step -%}
+  {%- assign current_end = day_end_hour | times: 60 | plus: day_end_min -%}
+  {%- if page_end > current_end -%}
+    {%- assign day_end_hour = page_end | divided_by: 60 -%}
+    {%- assign day_end_min = page_end | modulo: 60 -%}
+  {%- endif -%}
+{%- endif -%}
