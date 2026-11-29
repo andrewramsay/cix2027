@@ -21,6 +21,9 @@
     - file: s3cix.png
       url: https://andrewramsay.github.io/cix2026
       alt: S³CIX logo
+    - file: uofg.jpg
+      url: https://www.gla.ac.uk
+      alt: University of Glasgow logo
 
 - year: 2025
   host: Sorbonne University
