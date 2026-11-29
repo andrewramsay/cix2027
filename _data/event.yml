@@ -17,5 +17,5 @@ contact_email:                    # e.g. compint2027@example.org
 # the build crops it to a 12:5 banner. focus is the [x, y] point (each 0-1)
 # the crop centres on: raise y to keep more of the bottom of the photo.
 header_image:
-  photo: header.jpg
+  photo: compint_header.jpg
   focus: [0.5, 0.95]
