@@ -65,6 +65,10 @@ conference:
         relative_url: /timetable/
       - name: Call for papers
         relative_url: /cfp/
+      - name: Attending
+        relative_url: /attending/
+      - name: For Authors
+        relative_url: /authors/
       - name: History
         relative_url: /history/
 
