@@ -46,4 +46,6 @@ All contributions must be original. They cannot have been published in another p
 
 All required materials must be submitted electronically by the abstract and paper deadline.
 
+[See Author information for submission information and key dates]({{ '/authors/' | relative_url }})
+
 </div>
