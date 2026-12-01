@@ -152,3 +152,11 @@ members:
     affiliation: University of Utah
     roles: [programme-committee]
     photo: yue-jiang.jpg
+    
+  - id: joongi-shin
+    name: Joongi Shin
+    affiliation: National Yang Ming Chiao Tung University
+    roles: [session-chair]
+    photo: joongi-shin.jpg
+
+  
