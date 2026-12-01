@@ -153,7 +153,7 @@ members:
     roles: [programme-committee]
     photo: yue-jiang.jpg
     
-- id: joongi-shin
+  - id: joongi-shin
     name: Joongi Shin
     affiliation: National Yang Ming Chiao Tung University
     roles: [session-chair]
