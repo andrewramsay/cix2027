@@ -44,6 +44,7 @@
           "affiliation": {"type": "string", "minLength": 1},
           "roles": {"type": "array", "minItems": 1, "items": {"type": "string"}},
           "url": {"type": "string", "pattern": "^https?://"},
+          "email": {"type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"},
           "photo": {"type": "string", "pattern": "^[^/\\\\]+$"},
           "photo_focus": {"$ref": "#/$defs/focus"}
         }
