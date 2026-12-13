@@ -5,7 +5,7 @@ title: Timetable
 time_steps: 30
 # Hours always shown on the left of the timetable, even if no block starts/ends then
 day_start: "09:00"
-day_end: "17:00"
+day_end: "17:30"
 ---
 
 CompInt’27 runs from **Wednesday 30 June to Saturday 3 July 2027**.
