@@ -40,6 +40,8 @@ roles:
 #   affiliation  required
 #   roles        required. One or more role ids from the list above
 #   url          optional. Personal or institutional web page
+#   email        optional. Contact address, shown only where a page lists the
+#                person as a contact (e.g. the calls for papers and workshops)
 #   photo        optional. File name in photos/committee/ (jpg, png or webp, any size).
 #                Without one, a placeholder with the person's initials is shown.
 #   photo_focus  optional. [x, y], each 0-1: where the square crop centres.
@@ -75,12 +77,14 @@ members:
     name: John Williamson
     affiliation: University of Glasgow
     roles: [technical-programme-chair]
+    email: johnh.williamson@glasgow.ac.uk
     photo: john-williamson.jpg
 
   - id: roderick-murray-smith
     name: Roderick Murray-Smith
     affiliation: University of Glasgow
     roles: [technical-programme-chair]
+    email: roderick.murray-smith@glasgow.ac.uk
     photo: roderick-murray-smith.jpg
 
   - id: sven-mayer
@@ -104,12 +108,14 @@ members:
     name: Mark Colley
     affiliation: University College London
     roles: [workshop-chair]
+    email: m.colley@ucl.ac.uk
     photo: mark-colley.png
 
   - id: patrick-ebel
     name: Patrick Ebel
     affiliation: Hasso Plattner Institute
     roles: [workshop-chair]
+    email: patrick.ebel@hpi.de
     photo: patrick-ebel.jpg
 
   - id: anna-maria-feit

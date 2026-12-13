@@ -48,4 +48,10 @@ All required materials must be submitted electronically by the abstract and pape
 
 [See Author information for submission information and key dates]({{ '/authors/' | relative_url }})
 
+## Contact
+
+Questions about the call for papers are welcome. Contact the technical programme chairs:
+
+{% include contacts.html ids="roderick-murray-smith,john-williamson" %}
+
 </div>

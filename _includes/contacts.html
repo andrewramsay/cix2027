@@ -1,0 +1,24 @@
+{%- comment -%}
+  Contact cards (photo and name, both linking to the person's email) for
+  committee members, in the order given. Usage:
+    {% include contacts.html ids="mark-colley,patrick-ebel" %}
+  Each id must be a member in _data/committee.yml with an `email`.
+{%- endcomment -%}
+{%- assign contact_ids = include.ids | split: "," -%}
+<div class="row row-cols-1 row-cols-md-2 g-4 my-3 contacts">
+  {%- for cid in contact_ids -%}
+    {%- assign cid = cid | strip -%}
+    {%- assign m = site.data.committee.members | where: "id", cid | first -%}
+    {%- if m == nil -%}{%- continue -%}{%- endif %}
+  <div class="col">
+    <div class="d-flex align-items-center committee-member">
+      <a href="mailto:{{ m.email }}" class="flex-shrink-0 me-3"><img src="{{ site.baseurl }}/assets/images/generated/committee/{{ m.id }}.jpg" class="committee-photo rounded-circle" width="96" height="96" loading="lazy" alt="Email {{ m.name | escape }}"></a>
+      <div>
+        <div class="fw-semibold"><a href="mailto:{{ m.email }}" class="text-reset">{{ m.name | escape }}</a></div>
+        <div class="small text-body-secondary">{{ m.affiliation | escape }}</div>
+        <div class="small"><a href="mailto:{{ m.email }}">{{ m.email }}</a></div>
+      </div>
+    </div>
+  </div>
+  {%- endfor %}
+</div>

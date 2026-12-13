@@ -65,6 +65,8 @@ conference:
         relative_url: /timetable/
       - name: Call for papers
         relative_url: /cfp/
+      - name: Workshops
+        relative_url: /workshops/
       - name: Attending
         relative_url: /attending/
       - name: For Authors
