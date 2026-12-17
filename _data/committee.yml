@@ -30,6 +30,8 @@ roles:
     multiple: false
   - id: workshop-chair
     title: Workshop Chairs
+  - id: review-session-chair
+    title: Review Session Chair
   - id: programme-committee
     title: Programme Committee
 
@@ -117,6 +119,12 @@ members:
     roles: [workshop-chair]
     email: patrick.ebel@hpi.de
     photo: patrick-ebel.jpg
+
+  - id: christoph-johns
+    name: Christoph Johns
+    affiliation: Hasso Plattner Institute, University of Potsdam
+    roles: [review-session-chair]
+    photo: christoph-johns.png
 
   - id: anna-maria-feit
     name: Anna Maria Feit
